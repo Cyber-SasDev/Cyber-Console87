@@ -1,0 +1,915 @@
+* {
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+}
+
+
+body {
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #17243c,
+            #070b16 45%,
+            #000 100%
+        );
+
+    color: #dcecff;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+}
+
+
+/* =========================
+   HIDDEN
+========================= */
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+/* =========================
+   CANVAS
+========================= */
+
+#space,
+#snow {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+}
+
+
+#space {
+
+    z-index: -3;
+
+}
+
+
+#snow {
+
+    z-index: 5;
+
+}
+
+
+/* =========================
+   SCANLINES
+========================= */
+
+.scanlines {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    opacity: .08;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            #ffffff 4px
+        );
+
+}
+
+
+/* =========================
+   HOME
+========================= */
+
+.home {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 30;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(23,36,60,.25),
+            rgba(0,0,0,.35)
+        );
+
+    animation:
+        homeStart .7s ease;
+
+}
+
+
+/* =========================
+   HOME HEADER
+========================= */
+
+.home-header {
+
+    height: 48px;
+
+    min-height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 18px;
+
+    background:
+        rgba(9,19,38,.88);
+
+    border-bottom:
+        1px solid #71b8ff33;
+
+}
+
+
+.home-brand {
+
+    color: #a8d6ff;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 10px #71b8ff55;
+
+}
+
+
+.home-brand span {
+
+    color: #72baff;
+
+    margin-right: 8px;
+
+}
+
+
+.home-online {
+
+    color: #6dffb0;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    animation:
+        onlinePulse 2s infinite;
+
+}
+
+
+/* =========================
+   HOME CONTENT
+========================= */
+
+.home-content {
+
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+
+/* =========================
+   ASCII LOGO
+========================= */
+
+.ascii-logo {
+
+    margin: 0;
+
+    color: #72baff;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size:
+        clamp(
+            7px,
+            1.15vw,
+            14px
+        );
+
+    font-weight: bold;
+
+    line-height: 1.15;
+
+    text-align: left;
+
+    text-shadow:
+        0 0 8px #72baff,
+        0 0 25px #438cff44;
+
+    animation:
+        logoFloat 4s ease-in-out infinite;
+
+}
+
+
+/* =========================
+   NAME
+========================= */
+
+.console-name {
+
+    margin-top: 24px;
+
+    color: #ffffff;
+
+    font-size:
+        clamp(
+            17px,
+            2.8vw,
+            30px
+        );
+
+    letter-spacing: 7px;
+
+    text-shadow:
+        0 0 10px #71b8ff,
+        0 0 30px #438cff55;
+
+}
+
+
+.console-subtitle {
+
+    margin-top: 13px;
+
+    color: #7189a5;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+}
+
+
+/* =========================
+   LAUNCH BUTTON
+========================= */
+
+.launch-console {
+
+    margin-top: 42px;
+
+    padding: 15px 34px;
+
+    border:
+        1px solid #72baff;
+
+    background:
+        rgba(20,130,255,.04);
+
+    color: #72baff;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition: .25s ease;
+
+    box-shadow:
+        0 0 15px #438cff22;
+
+}
+
+
+.launch-console:hover {
+
+    background: #72baff;
+
+    color: #02060d;
+
+    box-shadow:
+        0 0 25px #72baff,
+        0 0 70px #438cff55;
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+.launch-console:active {
+
+    transform:
+        translateY(0)
+        scale(.97);
+
+}
+
+
+/* =========================
+   HOME NAV
+========================= */
+
+.home-nav {
+
+    height: 48px;
+
+    min-height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    background:
+        rgba(3,10,20,.92);
+
+    border-top:
+        1px solid #71b8ff22;
+
+}
+
+
+.home-nav button {
+
+    padding: 8px 20px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #66809d;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+
+}
+
+
+.home-nav button:hover {
+
+    color: #72baff;
+
+    text-shadow:
+        0 0 10px #72baff;
+
+}
+
+
+/* =========================
+   TERMINAL
+========================= */
+
+.terminal {
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 960px;
+
+    max-width: 94vw;
+
+    height: 650px;
+
+    max-height: 88vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background:
+        rgba(3,9,18,.92);
+
+    backdrop-filter:
+        blur(12px);
+
+    border:
+        1px solid #71b8ff55;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 30px #438cff22,
+        0 0 100px #438cff12,
+        inset 0 0 50px #ffffff05;
+
+    z-index: 10;
+
+    animation:
+        terminalStart .7s ease;
+
+}
+
+
+/* =========================
+   TERMINAL HEADER
+========================= */
+
+.header {
+
+    height: 48px;
+
+    min-height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    background:
+        rgba(9,19,38,.95);
+
+    border-bottom:
+        1px solid #71b8ff33;
+
+}
+
+
+.window-buttons {
+
+    display: flex;
+
+    gap: 7px;
+
+    margin-left: 16px;
+
+}
+
+
+.window-buttons span {
+
+    width: 11px;
+
+    height: 11px;
+
+    border-radius: 50%;
+
+    background: #dcecff;
+
+    opacity: .5;
+
+}
+
+
+.terminal-title {
+
+    position: absolute;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    color: #a8d6ff;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+}
+
+
+.online {
+
+    position: absolute;
+
+    right: 16px;
+
+    color: #6dffb0;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    animation:
+        onlinePulse 2s infinite;
+
+}
+
+
+/* =========================
+   TERMINAL BODY
+========================= */
+
+.terminal-body {
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+}
+
+
+#output {
+
+    height: 100%;
+
+    padding: 22px;
+
+    overflow-y: auto;
+
+    font-size: 14px;
+
+    line-height: 1.55;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        #71b8ff55
+        transparent;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.terminal-footer {
+
+    height: 48px;
+
+    min-height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 20px;
+
+    background:
+        rgba(3,10,20,.95);
+
+    border-top:
+        1px solid #71b8ff22;
+
+}
+
+
+.prompt {
+
+    white-space: nowrap;
+
+    margin-right: 9px;
+
+    color: #72baff;
+
+}
+
+
+.prompt span {
+
+    color: #a7d7ff;
+
+}
+
+
+#command {
+
+    flex: 1;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    caret-color: #72baff;
+
+}
+
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+
+    height: 24px;
+
+    min-height: 24px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-around;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    color: #66809d;
+
+    background:
+        #02060d;
+
+    border-top:
+        1px solid #71b8ff16;
+
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.command {
+
+    color: #ffffff;
+
+}
+
+
+.response {
+
+    color: #a9d7ff;
+
+}
+
+
+.success {
+
+    color: #6dffb0;
+
+}
+
+
+.warning {
+
+    color: #ffd36d;
+
+}
+
+
+.error {
+
+    color: #ff7070;
+
+}
+
+
+.system {
+
+    color: #7189a5;
+
+}
+
+
+.accent {
+
+    color: #72baff;
+
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes terminalStart {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -47%)
+            scale(.96);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes homeStart {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+@keyframes logoFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-6px);
+
+    }
+
+}
+
+
+@keyframes onlinePulse {
+
+    0%,
+    100% {
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        opacity: .35;
+
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .terminal-title {
+
+        display: none;
+
+    }
+
+
+    .online {
+
+        right: 12px;
+
+    }
+
+
+    #output {
+
+        font-size: 12px;
+
+    }
+
+
+    .status-bar {
+
+        font-size: 7px;
+
+    }
+
+
+    .ascii-logo {
+
+        font-size: 5px;
+
+    }
+
+
+    .console-name {
+
+        font-size: 16px;
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .console-subtitle {
+
+        font-size: 7px;
+
+        letter-spacing: 2px;
+
+    }
+
+
+    .launch-console {
+
+        padding:
+            13px 22px;
+
+        font-size: 10px;
+
+    }
+
+
+    .home-nav button {
+
+        padding:
+            8px 7px;
+
+        font-size: 7px;
+
+    }
+
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CYBER CONSOLE87</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         BACKGROUND
+    ========================= -->
+
+    <canvas id="space"></canvas>
+
+    <canvas id="snow"></canvas>
+
+    <div class="scanlines"></div>
+
+
+    <!-- =========================
+         HOME
+    ========================= -->
+
+    <section
+        id="home"
+        class="home"
+    >
+
+        <header class="home-header">
+
+            <div class="home-brand">
+
+                <span>◉</span>
+
+                CYBER CONSOLE87
+
+            </div>
+
+
+            <div class="home-online">
+
+                ● SYSTEM ONLINE
+
+            </div>
+
+        </header>
+
+
+        <main class="home-content">
+
+
+            <pre class="ascii-logo">
+██████╗██╗   ██╗██████╗ ███████╗██████╗
+██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗
+██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝
+██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗
+╚██████╗   ██║   ██████╔╝███████╗██║  ██║
+            </pre>
+
+
+            <div class="console-name">
+
+                C Y B E R&nbsp;&nbsp;
+                C O N S O L E 87
+
+            </div>
+
+
+            <div class="console-subtitle">
+
+                ADVANCED DIGITAL TERMINAL SYSTEM
+
+            </div>
+
+
+            <button
+                id="launchConsole"
+                class="launch-console"
+            >
+
+                [ LAUNCH CONSOLE ]
+
+            </button>
+
+
+        </main>
+
+
+        <footer class="home-nav">
+
+            <button>TERMINAL</button>
+
+            <button>SYSTEM</button>
+
+            <button>NETWORK</button>
+
+            <button>ABOUT</button>
+
+            <button>⚙</button>
+
+        </footer>
+
+    </section>
+
+
+
+    <!-- =========================
+         TERMINAL
+    ========================= -->
+
+    <main
+        id="terminalApp"
+        class="terminal hidden"
+    >
+
+
+        <header class="header">
+
+
+            <div class="window-buttons">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <div class="terminal-title">
+
+                CYBER CONSOLE87 // V2
+
+            </div>
+
+
+            <div class="online">
+
+                ● ONLINE
+
+            </div>
+
+
+        </header>
+
+
+
+        <section class="terminal-body">
+
+            <div id="output"></div>
+
+        </section>
+
+
+
+        <footer class="terminal-footer">
+
+
+            <div class="prompt">
+
+                <span>user</span>@<span>cyber87</span>:~$
+
+            </div>
+
+
+            <input
+                id="command"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+
+        </footer>
+
+
+
+        <div class="status-bar">
+
+            <span>CORE: ONLINE</span>
+
+            <span>NET: ONLINE</span>
+
+            <span>SNOW: ACTIVE</span>
+
+            <span id="languageStatus">
+                LANG: ES
+            </span>
+
+        </div>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
