@@ -1,262 +1,141 @@
-/* =====================================================
-   CYBER CONSOLE87
-   VERSION 3.0
-===================================================== */
+const input = document.getElementById("command");
+const output = document.getElementById("output");
+const languageStatus = document.getElementById("languageStatus");
+
+const space = document.getElementById("space");
+const snow = document.getElementById("snow");
 
 
-const input =
-    document.getElementById("command");
-
-const output =
-    document.getElementById("output");
-
-const languageStatus =
-    document.getElementById("languageStatus");
-
-const space =
-    document.getElementById("space");
-
-const snow =
-    document.getElementById("snow");
-
-const home =
-    document.getElementById("home");
-
-const terminalApp =
-    document.getElementById("terminalApp");
-
-const launchConsole =
-    document.getElementById("launchConsole");
-
-
-/* =====================================================
+/* =========================
    CONFIG
-===================================================== */
+========================= */
 
 let language = "es";
-
 let history = [];
-
 let historyIndex = -1;
-
 let currentTheme = "blue";
 
-let stars = [];
+const API_URL = "http://localhost:3000";
 
-let snowflakes = [];
+let username = localStorage.getItem("cyber87_username");
 
-
-/* =====================================================
-   COMMANDS
-===================================================== */
-
-const commands = [
-
-    "help",
-    "clear",
-    "about",
-    "status",
-    "language",
-    "version",
-    "whoami",
-    "neofetch",
-    "system",
-    "ping",
-    "uptime",
-    "weather",
-    "snow",
-    "stars",
-    "random",
-    "calc",
-    "echo",
-    "hello",
-    "date",
-    "time",
-    "theme",
-    "color",
-    "fullscreen",
-    "info",
-    "memory",
-    "browser",
-    "screen",
-    "reload",
-    "history",
-    "banner",
-    "matrix",
-    "play"
-];
-
-
-/* =====================================================
-   PRINT
-===================================================== */
-
-function print(text, className = "response") {
-
-    const line =
-        document.createElement("div");
-
-    line.className =
-        className;
-
-    line.innerHTML =
-        text;
-
-    output.appendChild(line);
-
-    output.scrollTop =
-        output.scrollHeight;
+if (!username) {
+    username = "Guest";
 }
 
 
-function typeResponse(
-    text,
-    className = "response"
-) {
+const commands = [
+    "help",
+    "status",
+    "games",
+    "play",
+    "creator",
+    "about",
+    "version",
+    "system",
+    "browser",
+    "screen",
+    "time",
+    "date",
+    "uptime",
+    "ping",
+    "language",
+    "clear",
+    "history",
+    "theme",
+    "fullscreen",
+    "reload",
+    "matrix"
+];
 
-    const line =
-        document.createElement("div");
 
-    line.className =
-        className;
+/* =========================
+   PRINT
+========================= */
+
+function print(text, className = "response") {
+
+    const line = document.createElement("div");
+
+    line.className = className;
+    line.innerHTML = text;
+
+    output.appendChild(line);
+
+    output.scrollTop = output.scrollHeight;
+}
+
+
+function typeResponse(text, className = "response") {
+
+    const line = document.createElement("div");
+
+    line.className = className;
 
     output.appendChild(line);
 
     let index = 0;
 
-    const timer =
-        setInterval(() => {
+    const timer = setInterval(() => {
 
-            line.textContent =
-                text.substring(
-                    0,
-                    index
-                );
+        line.textContent = text.substring(0, index);
 
-            index++;
+        index++;
 
-            output.scrollTop =
-                output.scrollHeight;
+        output.scrollTop = output.scrollHeight;
 
-            if (
-                index >
-                text.length
-            ) {
+        if (index > text.length) {
+            clearInterval(timer);
+        }
 
-                clearInterval(timer);
-
-            }
-
-        }, 2);
+    }, 2);
 }
 
 
-/* =====================================================
+/* =========================
    LANGUAGE
-===================================================== */
+========================= */
 
 const lang = {
 
     es: {
 
         help: `
-╔════════════════════════════════════════════╗
-║           CYBER CONSOLE87 HELP             ║
-╚════════════════════════════════════════════╝
+CYBER CONSOLE87 // COMANDOS
 
-!help
-  Muestra esta lista de comandos.
+!help          Lista todos los comandos
+!status        Estado real de la API
+!games         Lista de juegos disponibles
+!play list     Lista los juegos
+!play g        Abre un juego
 
-!help status
-  Explica qué hace el comando status.
+!creator       Información del creador
+!about         Información de Cyber Console
+!version       Versión actual
+!system        Información del sistema
+!browser       Información del navegador
+!screen        Resolución de pantalla
 
-!status
-  Muestra el estado actual del sistema.
+!time          Hora actual
+!date          Fecha actual
+!uptime        Tiempo de sesión
+!ping          Comprueba la conexión
 
-!about
-  Información sobre CYBER CONSOLE87.
+!language      Cambia ES / EN
+!clear         Limpia la terminal
+!history       Historial
+!theme         Cambia el tema
+!fullscreen    Pantalla completa
+!reload        Recarga la consola
+!matrix        Efecto Matrix
 
-!version
-  Muestra la versión actual.
+EJEMPLOS:
 
-!whoami
-  Muestra información del usuario.
-
-!system
-  Información del sistema y hardware.
-
-!browser
-  Muestra información del navegador.
-
-!screen
-  Muestra información de la pantalla.
-
-!ping
-  Simula una prueba de conexión.
-
-!uptime
-  Muestra el tiempo que lleva activa la consola.
-
-!date
-  Muestra la fecha actual.
-
-!time
-  Muestra la hora actual.
-
-!random
-  Genera un número aleatorio.
-
-!calc
-  Calculadora.
-  Ejemplo: !calc 25 * 4
-
-!echo
-  Repite un mensaje.
-  Ejemplo: !echo hola mundo
-
-!language
-  Cambia el idioma.
-  Ejemplo: !language en
-
-!theme
-  Cambia el tema.
-  Ejemplo: !theme green
-
-!snow
-  Información del sistema de nieve.
-
-!stars
-  Información del sistema espacial.
-
-!matrix
-  Activa el efecto Matrix.
-
-!fullscreen
-  Activa pantalla completa.
-
-!history
-  Muestra el historial.
-
-!banner
-  Muestra el banner ASCII.
-
-!neofetch
-  Muestra información visual del sistema.
-
-!info
-  Información general de la consola.
-
-!clear
-  Limpia la terminal.
-
-!reload
-  Recarga CYBER CONSOLE87.
-
-!play
-  Comandos relacionados con juegos.
-
+!play list
 !play g sector87
-  Abre SECTOR 87.
+!play g vectaria
+!language en
+!theme green
 `,
 
         language: `
@@ -276,138 +155,89 @@ USO:
         about: `
 CYBER CONSOLE87
 
-Advanced Digital Terminal System.
+ADVANCED DIGITAL TERMINAL SYSTEM
 
-HTML + CSS + JavaScript
+Interfaz experimental creada
+con HTML, CSS y JavaScript.
 
-SYSTEM: ACTIVE
-VERSION: 3.0.0
+SYSTEM: ONLINE
+API: CONNECTED
 `,
 
-        status: `
-SYSTEM STATUS
+        creator: `
+CYBER CONSOLE87
 
-CORE ........ ONLINE
-NETWORK ..... ONLINE
-DATABASE .... ONLINE
-SECURITY .... ACTIVE
-SPACE ....... ACTIVE
-SNOW ........ ACTIVE
-TERMINAL .... READY
+CREATOR: Cyber-SasDev
+PROJECT: Cyber Console87
 
-TODOS LOS SISTEMAS OPERATIVOS.
+STATUS: ONLINE
 `,
 
-        hello: `
-HOLA, USUARIO.
+        version: `
+CYBER CONSOLE87
 
-BIENVENIDO A
-CYBER CONSOLE87.
-`
+VERSION: 2.0.0
+BUILD: 2026
+ENGINE: JavaScript
+API: CYBER87 API
 
+STATUS: STABLE
+`,
+
+        statusOffline:
+            "ERROR: NO SE PUDO CONECTAR CON CYBER87 API.",
+
+        gamesError:
+            "ERROR: NO SE PUDO OBTENER LA LISTA DE JUEGOS.",
+
+        ping: "CONEXIÓN CON CYBER87 API ESTABLE.",
+
+        unknown:
+            "Comando no encontrado. Escribe !help para ver los comandos.",
+
+        noCommand:
+            'Los comandos deben comenzar con "!". Escribe !help para comenzar.'
     },
 
 
     en: {
 
         help: `
-╔════════════════════════════════════════════╗
-║           CYBER CONSOLE87 HELP             ║
-╚════════════════════════════════════════════╝
+CYBER CONSOLE87 // COMMANDS
 
-!help
-  Shows this command list.
+!help          List all commands
+!status        Real API status
+!games         List available games
+!play list     List games
+!play g        Open a game
 
-!help status
-  Explains what the status command does.
+!creator       Creator information
+!about         Cyber Console information
+!version       Current version
+!system        System information
+!browser       Browser information
+!screen        Screen resolution
 
-!status
-  Shows the current system status.
+!time          Current time
+!date          Current date
+!uptime        Session uptime
+!ping          Test connection
 
-!about
-  Information about CYBER CONSOLE87.
+!language      Change ES / EN
+!clear         Clear terminal
+!history       Command history
+!theme         Change theme
+!fullscreen    Fullscreen
+!reload        Reload console
+!matrix        Matrix effect
 
-!version
-  Shows the current version.
+EXAMPLES:
 
-!whoami
-  Shows user information.
-
-!system
-  Shows system and hardware information.
-
-!browser
-  Shows browser information.
-
-!screen
-  Shows screen information.
-
-!ping
-  Simulates a connection test.
-
-!uptime
-  Shows console uptime.
-
-!date
-  Shows the current date.
-
-!time
-  Shows the current time.
-
-!random
-  Generates a random number.
-
-!calc
-  Calculator.
-  Example: !calc 25 * 4
-
-!echo
-  Repeats a message.
-  Example: !echo hello world
-
-!language
-  Changes the language.
-  Example: !language en
-
-!theme
-  Changes the theme.
-  Example: !theme green
-
-!snow
-  Snow system information.
-
-!stars
-  Space system information.
-
-!matrix
-  Activates Matrix effect.
-
-!fullscreen
-  Enables fullscreen.
-
-!history
-  Shows command history.
-
-!banner
-  Shows ASCII banner.
-
-!neofetch
-  Shows system information.
-
-!info
-  General console information.
-
-!clear
-  Clears the terminal.
-
-!reload
-  Reloads CYBER CONSOLE87.
-
-!play
-  Game-related commands.
-
+!play list
 !play g sector87
-  Opens SECTOR 87.
+!play g vectaria
+!language es
+!theme green
 `,
 
         language: `
@@ -427,35 +257,48 @@ USAGE:
         about: `
 CYBER CONSOLE87
 
-Advanced Digital Terminal System.
+ADVANCED DIGITAL TERMINAL SYSTEM
 
-HTML + CSS + JavaScript
+Experimental interface created
+with HTML, CSS and JavaScript.
 
-SYSTEM: ACTIVE
-VERSION: 3.0.0
+SYSTEM: ONLINE
+API: CONNECTED
 `,
 
-        status: `
-SYSTEM STATUS
+        creator: `
+CYBER CONSOLE87
 
-CORE ........ ONLINE
-NETWORK ..... ONLINE
-DATABASE .... ONLINE
-SECURITY .... ACTIVE
-SPACE ....... ACTIVE
-SNOW ........ ACTIVE
-TERMINAL .... READY
+CREATOR: Cyber-SasDev
+PROJECT: Cyber Console87
 
-ALL SYSTEMS OPERATIONAL.
+STATUS: ONLINE
 `,
 
-        hello: `
-HELLO, USER.
+        version: `
+CYBER CONSOLE87
 
-WELCOME TO
-CYBER CONSOLE87.
-`
+VERSION: 2.0.0
+BUILD: 2026
+ENGINE: JavaScript
+API: CYBER87 API
 
+STATUS: STABLE
+`,
+
+        statusOffline:
+            "ERROR: COULD NOT CONNECT TO CYBER87 API.",
+
+        gamesError:
+            "ERROR: COULD NOT GET GAME LIST.",
+
+        ping: "CONNECTION TO CYBER87 API STABLE.",
+
+        unknown:
+            'Command not found. Type !help to see available commands.',
+
+        noCommand:
+            'Commands must begin with "!". Type !help to begin.'
     }
 
 };
@@ -463,159 +306,128 @@ CYBER CONSOLE87.
 
 function T(key) {
 
-    return (
-        lang[language][key] || ""
-    );
+    return lang[language][key] || "";
 
 }
 
 
-/* =====================================================
-   EXECUTE COMMAND
-===================================================== */
+/* =========================
+   EXECUTE
+========================= */
+
+async function logCommand(command) {
+
+    try {
+
+        await fetch(`${API_URL}/api/logs`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                username: username,
+
+                source: "WEB",
+
+                command: command
+
+            })
+
+        });
+
+    } catch (error) {
+
+        console.log(
+            "CYBER87 LOG ERROR:",
+            error
+        );
+
+    }
+
+}
 
 function execute(rawCommand) {
 
-    const command =
-        rawCommand.trim();
+    const command = rawCommand.trim();
 
-    if (!command)
-        return;
+    if (!command) return;
 
+logCommand(command);
 
-    /* =============================================
-       REQUIRE !
-    ============================================= */
-
-    if (
-        !command.startsWith("!")
-    ) {
-
-        typeResponse(
-
-            language === "es"
-
-                ? 'ERROR: Todos los comandos deben comenzar con "!". Escribe !help.'
-
-                : 'ERROR: All commands must start with "!". Type !help.',
-
-            "warning"
-
-        );
-
-        return;
-    }
-
-
-    /* =============================================
-       REMOVE !
-    ============================================= */
-
-    const cleanCommand =
-        command
-            .slice(1)
-            .trim();
-
-
-    if (!cleanCommand)
-        return;
-
-
-    /* HISTORY */
 
     history.push(command);
 
-    historyIndex =
-        history.length;
+    historyIndex = history.length;
 
-
-    /* PRINT COMMAND */
 
     print(`
-
 <span class="prompt">
 user@cyber87:~$
 </span>
-
-<span class="command">
-${escapeHTML(command)}
-</span>
-
+<span class="command">${escapeHTML(command)}</span>
 `, "system");
 
 
-    /* PARSE */
+    /*
+        TODOS LOS COMANDOS
+        REQUIEREN !
+    */
 
-    const parts =
-        cleanCommand
-            .split(/\s+/);
-
-
-    const cmd =
-        parts[0]
-            .toLowerCase();
-
-
-    const args =
-        parts
-            .slice(1)
-            .join(" ");
-
-
-    /* =================================================
-       HELP
-    ================================================= */
-
-    if (cmd === "help") {
-
-        if (
-            args.toLowerCase() ===
-            "status"
-        ) {
-
-            typeResponse(
-
-                language === "es"
-
-                    ? `
-!status
-
-Muestra el estado actual de
-los sistemas de CYBER CONSOLE87.
-
-Ejemplo:
-
-!status
-`
-
-                    : `
-!status
-
-Shows the current status of
-CYBER CONSOLE87 systems.
-
-Example:
-
-!status
-`
-
-            );
-
-            return;
-        }
-
+    if (!command.startsWith("!")) {
 
         typeResponse(
-            T("help")
+            T("noCommand"),
+            "warning"
         );
 
         return;
     }
 
 
-    /* =================================================
+    const cleanCommand =
+        command.substring(1).trim();
+
+
+    if (!cleanCommand) {
+
+        typeResponse(
+            T("noCommand"),
+            "warning"
+        );
+
+        return;
+    }
+
+
+    const parts =
+        cleanCommand.split(/\s+/);
+
+    const cmd =
+        parts[0].toLowerCase();
+
+    const args =
+        parts.slice(1);
+
+
+    /* =========================
+       HELP
+    ========================= */
+
+    if (cmd === "help") {
+
+        typeResponse(T("help"));
+
+        return;
+    }
+
+
+    /* =========================
        CLEAR
-    ================================================= */
+    ========================= */
 
     if (cmd === "clear") {
 
@@ -625,93 +437,17 @@ Example:
     }
 
 
-    /* =================================================
-       ABOUT
-    ================================================= */
-
-    if (cmd === "about") {
-
-        typeResponse(
-            T("about")
-        );
-
-        return;
-    }
-
-
-    /* =================================================
-       STATUS
-    ================================================= */
-
-    if (cmd === "status") {
-
-        typeResponse(
-            T("status")
-        );
-
-        return;
-    }
-
-
-    /* =================================================
-       HELLO
-    ================================================= */
-
-    if (cmd === "hello") {
-
-        typeResponse(
-            T("hello")
-        );
-
-        return;
-    }
-
-
-    /* =================================================
-       VERSION
-    ================================================= */
-
-    if (cmd === "version") {
-
-        typeResponse(`
-CYBER CONSOLE87
-
-VERSION: 3.0.0
-BUILD: 2026
-ENGINE: JavaScript
-GRAPHICS: Canvas
-
-STATUS: STABLE
-`);
-
-        return;
-    }
-
-
-    /* =================================================
-       WHOAMI
-    ================================================= */
-
-    if (cmd === "whoami") {
-
-        typeResponse(`
-USER ........ user
-ACCESS ...... STANDARD
-SESSION ..... ACTIVE
-LANGUAGE .... ${language.toUpperCase()}
-`);
-
-        return;
-    }
-
-
-    /* =================================================
+    /* =========================
        LANGUAGE
-    ================================================= */
+    ========================= */
 
     if (cmd === "language") {
 
-        if (!args) {
+        const newLanguage =
+            args[0]?.toLowerCase();
+
+
+        if (!newLanguage) {
 
             typeResponse(
                 T("language")
@@ -721,18 +457,13 @@ LANGUAGE .... ${language.toUpperCase()}
         }
 
 
-        const value =
-            args.toLowerCase();
-
-
         if (
-            value === "es" ||
-            value === "spanish" ||
-            value === "español"
+            newLanguage === "es" ||
+            newLanguage === "spanish" ||
+            newLanguage === "español"
         ) {
 
-            language =
-                "es";
+            language = "es";
 
             languageStatus.textContent =
                 "LANG: ES";
@@ -747,12 +478,11 @@ LANGUAGE .... ${language.toUpperCase()}
 
 
         if (
-            value === "en" ||
-            value === "english"
+            newLanguage === "en" ||
+            newLanguage === "english"
         ) {
 
-            language =
-                "en";
+            language = "en";
 
             languageStatus.textContent =
                 "LANG: EN";
@@ -777,67 +507,424 @@ LANGUAGE .... ${language.toUpperCase()}
     }
 
 
-    /* =================================================
+    /* =========================
+       STATUS
+    ========================= */
+
+    if (cmd === "status") {
+
+        typeResponse(
+            language === "es"
+                ? "CONSULTANDO CYBER87 API..."
+                : "QUERYING CYBER87 API...",
+            "system"
+        );
+
+
+        fetch(`${API_URL}/api/status`)
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("API ERROR");
+                }
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                const text = `
+
+CYBER87 SYSTEM STATUS
+
+WEB .......... ${data.web}
+BOT .......... ${data.bot}
+CONSOLE ...... ${data.console}
+GAMES ........ ${data.games}
+
+`;
+
+                typeResponse(
+                    text,
+                    "success"
+                );
+
+            })
+
+            .catch(() => {
+
+                typeResponse(
+                    T("statusOffline"),
+                    "error"
+                );
+
+            });
+
+        return;
+    }
+
+
+    /* =========================
+       GAMES
+    ========================= */
+
+    if (cmd === "games") {
+
+        typeResponse(
+            language === "es"
+                ? "CONSULTANDO LISTA DE JUEGOS..."
+                : "QUERYING GAME LIST...",
+            "system"
+        );
+
+
+        fetch(`${API_URL}/api/games`)
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("API ERROR");
+                }
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                let text =
+                    `\nCYBER87 GAMES\n\n`;
+
+
+                data.games.forEach(
+                    (game, index) => {
+
+                        text += `
+${String(index + 1).padStart(2, "0")} │ ${game.name}
+   │ STATUS: ${game.status}
+   │ ${game.url}
+
+`;
+
+                    }
+                );
+
+
+                typeResponse(
+                    text,
+                    "success"
+                );
+
+            })
+
+            .catch(() => {
+
+                typeResponse(
+                    T("gamesError"),
+                    "error"
+                );
+
+            });
+
+        return;
+    }
+
+
+    /* =========================
+       PLAY
+    ========================= */
+
+    if (cmd === "play") {
+
+        const action =
+            args[0]?.toLowerCase();
+
+
+        if (action === "list") {
+
+            fetch(`${API_URL}/api/games`)
+
+                .then(response =>
+                    response.json()
+                )
+
+                .then(data => {
+
+                    let text =
+                        "\nCYBER87 GAME LAUNCHER\n\n";
+
+
+                    data.games.forEach(
+                        (game, index) => {
+
+                            text +=
+`
+${String(index + 1).padStart(2, "0")} │ ${game.name}
+   │ STATUS: ${game.status}
+
+`;
+
+                        }
+                    );
+
+
+                    text +=
+                        language === "es"
+                            ? "\nUSO:\n!play g sector87\n!play g vectaria"
+                            : "\nUSAGE:\n!play g sector87\n!play g vectaria";
+
+
+                    typeResponse(
+                        text,
+                        "success"
+                    );
+
+                })
+
+                .catch(() => {
+
+                    typeResponse(
+                        T("gamesError"),
+                        "error"
+                    );
+
+                });
+
+            return;
+        }
+
+
+        if (
+            action === "g" ||
+            action === "game"
+        ) {
+
+            const gameName =
+                args[1]?.toLowerCase();
+
+
+            if (
+                gameName === "sector87" ||
+                gameName === "sector"
+            ) {
+
+                typeResponse(
+                    language === "es"
+                        ? "ABRIENDO SECTOR 87..."
+                        : "OPENING SECTOR 87...",
+                    "success"
+                );
+
+
+                setTimeout(() => {
+
+                    window.open(
+                        "https://sector87.vercel.app/",
+                        "_blank"
+                    );
+
+                }, 300);
+
+                return;
+            }
+
+
+            if (
+                gameName === "vectaria" ||
+                gameName === "vectaria.io"
+            ) {
+
+                typeResponse(
+                    language === "es"
+                        ? "ABRIENDO VECTARIA.IO..."
+                        : "OPENING VECTARIA.IO...",
+                    "success"
+                );
+
+
+                setTimeout(() => {
+
+                    window.open(
+                        "https://vectaria.io/home",
+                        "_blank"
+                    );
+
+                }, 300);
+
+                return;
+            }
+
+
+            typeResponse(
+                language === "es"
+                    ? "JUEGO NO ENCONTRADO. USA !play list"
+                    : "GAME NOT FOUND. USE !play list",
+                "error"
+            );
+
+            return;
+        }
+
+
+        typeResponse(
+            language === "es"
+                ? "USO: !play list | !play g sector87 | !play g vectaria"
+                : "USAGE: !play list | !play g sector87 | !play g vectaria",
+            "warning"
+        );
+
+        return;
+    }
+
+
+    /* =========================
+       CREATOR
+    ========================= */
+
+    if (cmd === "creator") {
+
+        typeResponse(
+            T("creator")
+        );
+
+        return;
+    }
+
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    if (cmd === "about") {
+
+        typeResponse(
+            T("about")
+        );
+
+        return;
+    }
+
+
+    /* =========================
+       VERSION
+    ========================= */
+
+    if (cmd === "version") {
+
+        typeResponse(
+            T("version")
+        );
+
+        return;
+    }
+
+
+    /* =========================
+       SYSTEM
+    ========================= */
+
+    if (cmd === "system") {
+
+        typeResponse(`
+
+SYSTEM INFORMATION
+
+PLATFORM:
+${navigator.platform}
+
+LANGUAGE:
+${navigator.language}
+
+CORES:
+${navigator.hardwareConcurrency || "UNKNOWN"}
+
+MEMORY:
+${navigator.deviceMemory || "UNKNOWN"} GB
+
+ONLINE:
+YES
+
+`);
+
+        return;
+    }
+
+
+    /* =========================
+       BROWSER
+    ========================= */
+
+    if (cmd === "browser") {
+
+        typeResponse(`
+
+BROWSER
+
+${navigator.userAgent}
+
+`);
+
+        return;
+    }
+
+
+    /* =========================
+       SCREEN
+    ========================= */
+
+    if (cmd === "screen") {
+
+        typeResponse(`
+
+SCREEN
+
+WIDTH ........ ${screen.width}
+HEIGHT ....... ${screen.height}
+
+WINDOW
+
+WIDTH ........ ${window.innerWidth}
+HEIGHT ....... ${window.innerHeight}
+
+`);
+
+        return;
+    }
+
+
+    /* =========================
        TIME
-    ================================================= */
+    ========================= */
 
     if (cmd === "time") {
 
         typeResponse(
-            new Date()
-                .toLocaleTimeString()
+            new Date().toLocaleTimeString()
         );
 
         return;
     }
 
 
-    /* =================================================
+    /* =========================
        DATE
-    ================================================= */
+    ========================= */
 
     if (cmd === "date") {
 
         typeResponse(
-            new Date()
-                .toLocaleDateString()
+            new Date().toLocaleDateString()
         );
 
         return;
     }
 
 
-    /* =================================================
-       PING
-    ================================================= */
-
-    if (cmd === "ping") {
-
-        const latency =
-            Math.floor(
-                Math.random() * 80
-            ) + 10;
-
-
-        typeResponse(`
-
-PING CYBER87
-
-REPLY FROM SERVER
-
-TIME = ${latency}ms
-
-CONNECTION: STABLE
-
-`, "success");
-
-        return;
-    }
-
-
-    /* =================================================
+    /* =========================
        UPTIME
-    ================================================= */
+    ========================= */
 
     if (cmd === "uptime") {
 
@@ -861,314 +948,70 @@ STATUS: RUNNING
     }
 
 
-    /* =================================================
-       WEATHER
-    ================================================= */
+    /* =========================
+       PING
+    ========================= */
 
-    if (cmd === "weather") {
+    if (cmd === "ping") {
 
-        typeResponse(`
-
-TEMPERATURE .... -3°C
-CONDITION ...... SNOW
-WIND ........... 14 KM/H
-VISIBILITY ..... 82%
-
-SNOW SYSTEM: ACTIVE
-
-`);
-
-        return;
-    }
+        const start =
+            performance.now();
 
 
-    /* =================================================
-       SNOW
-    ================================================= */
+        fetch(`${API_URL}/api/status`)
 
-    if (cmd === "snow") {
+            .then(response => {
 
-        typeResponse(`
+                if (!response.ok) {
+                    throw new Error();
+                }
 
-SNOW SYSTEM
-
-STATUS: ACTIVE
-PARTICLES: ${snowflakes.length}
-GRAVITY: ENABLED
-WIND: ENABLED
-
-`);
-
-        return;
-    }
+                const latency =
+                    Math.round(
+                        performance.now() - start
+                    );
 
 
-    /* =================================================
-       STARS
-    ================================================= */
+                typeResponse(`
 
-    if (cmd === "stars") {
+PING CYBER87 API
 
-        typeResponse(`
+REPLY FROM SERVER
+TIME = ${latency}ms
 
-SPACE SYSTEM
+CONNECTION: STABLE
 
-STAR FIELD: ACTIVE
-STARS: ${stars.length}
-ANIMATION: RUNNING
+`, "success");
 
-`);
+            })
+
+            .catch(() => {
+
+                typeResponse(
+                    language === "es"
+                        ? "PING FAILED"
+                        : "PING FAILED",
+                    "error"
+                );
+
+            });
 
         return;
     }
 
 
-    /* =================================================
-       RANDOM
-    ================================================= */
-
-    if (cmd === "random") {
-
-        const number =
-            Math.floor(
-                Math.random() * 100000
-            );
-
-
-        typeResponse(
-
-            language === "es"
-
-                ? `NÚMERO ALEATORIO: ${number}`
-
-                : `RANDOM NUMBER: ${number}`
-
-        );
-
-        return;
-    }
-
-
-    /* =================================================
-       CALC
-    ================================================= */
-
-    if (cmd === "calc") {
-
-        if (!args) {
-
-            typeResponse(
-
-                language === "es"
-
-                    ? "Uso: !calc 5 + 5"
-
-                    : "Usage: !calc 5 + 5",
-
-                "warning"
-
-            );
-
-            return;
-        }
-
-
-        try {
-
-            const result =
-                Function(
-                    `"use strict"; return (${args})`
-                )();
-
-
-            typeResponse(
-
-                `RESULT: ${result}`,
-
-                "success"
-
-            );
-
-        } catch {
-
-            typeResponse(
-                "INVALID CALCULATION",
-                "error"
-            );
-
-        }
-
-        return;
-    }
-
-
-    /* =================================================
-       ECHO
-    ================================================= */
-
-    if (cmd === "echo") {
-
-        typeResponse(
-
-            args ||
-
-            (
-                language === "es"
-
-                    ? "Nada que repetir."
-
-                    : "Nothing to echo."
-            )
-
-        );
-
-        return;
-    }
-
-
-    /* =================================================
-       SYSTEM
-    ================================================= */
-
-    if (cmd === "system") {
-
-        typeResponse(`
-
-PLATFORM:
-${navigator.platform}
-
-LANGUAGE:
-${navigator.language}
-
-CORES:
-${navigator.hardwareConcurrency || "UNKNOWN"}
-
-MEMORY:
-${navigator.deviceMemory || "UNKNOWN"} GB
-
-`);
-
-        return;
-    }
-
-
-    /* =================================================
-       BROWSER
-    ================================================= */
-
-    if (cmd === "browser") {
-
-        typeResponse(
-            navigator.userAgent
-        );
-
-        return;
-    }
-
-
-    /* =================================================
-       SCREEN
-    ================================================= */
-
-    if (cmd === "screen") {
-
-        typeResponse(`
-
-SCREEN WIDTH: ${screen.width}
-SCREEN HEIGHT: ${screen.height}
-
-WINDOW WIDTH: ${window.innerWidth}
-WINDOW HEIGHT: ${window.innerHeight}
-
-`);
-
-        return;
-    }
-
-
-    /* =================================================
-       MEMORY
-    ================================================= */
-
-    if (cmd === "memory") {
-
-        if (
-            performance.memory
-        ) {
-
-            typeResponse(`
-
-USED:
-${Math.round(
-    performance.memory.usedJSHeapSize /
-    1048576
-)} MB
-
-TOTAL:
-${Math.round(
-    performance.memory.totalJSHeapSize /
-    1048576
-)} MB
-
-`);
-
-        } else {
-
-            typeResponse(
-                "MEMORY API NOT AVAILABLE.",
-                "warning"
-            );
-
-        }
-
-        return;
-    }
-
-
-    /* =================================================
-       INFO
-    ================================================= */
-
-    if (cmd === "info") {
-
-        typeResponse(`
-
-CYBER CONSOLE87
-
-LANGUAGE:
-${language.toUpperCase()}
-
-THEME:
-${currentTheme.toUpperCase()}
-
-STARS:
-${stars.length}
-
-SNOW:
-${snowflakes.length}
-
-COMMANDS:
-${commands.length}
-
-VERSION:
-3.0.0
-
-`);
-
-        return;
-    }
-
-
-    /* =================================================
+    /* =========================
        HISTORY
-    ================================================= */
+    ========================= */
 
     if (cmd === "history") {
 
         if (!history.length) {
 
             typeResponse(
-                "HISTORY EMPTY."
+                language === "es"
+                    ? "HISTORIAL VACÍO."
+                    : "HISTORY EMPTY."
             );
 
             return;
@@ -1190,13 +1033,17 @@ VERSION:
     }
 
 
-    /* =================================================
+    /* =========================
        THEME
-    ================================================= */
+    ========================= */
 
     if (cmd === "theme") {
 
-        if (!args) {
+        const theme =
+            args[0]?.toLowerCase();
+
+
+        if (!theme) {
 
             typeResponse(`
 
@@ -1217,44 +1064,19 @@ USAGE:
         }
 
 
-        setTheme(args);
+        setTheme(theme);
 
         return;
     }
 
 
-    /* =================================================
-       COLOR
-    ================================================= */
-
-    if (cmd === "color") {
-
-        if (!args) {
-
-            typeResponse(
-                "USAGE: !color blue",
-                "warning"
-            );
-
-            return;
-        }
-
-
-        setTheme(args);
-
-        return;
-    }
-
-
-    /* =================================================
+    /* =========================
        FULLSCREEN
-    ================================================= */
+    ========================= */
 
     if (cmd === "fullscreen") {
 
-        if (
-            !document.fullscreenElement
-        ) {
+        if (!document.fullscreenElement) {
 
             document.documentElement
                 .requestFullscreen()
@@ -1262,9 +1084,7 @@ USAGE:
 
         } else {
 
-            document
-                .exitFullscreen()
-                .catch(() => {});
+            document.exitFullscreen();
 
         }
 
@@ -1272,14 +1092,16 @@ USAGE:
     }
 
 
-    /* =================================================
+    /* =========================
        RELOAD
-    ================================================= */
+    ========================= */
 
     if (cmd === "reload") {
 
         typeResponse(
-            "RELOADING SYSTEM...",
+            language === "es"
+                ? "RECARGANDO SISTEMA..."
+                : "RELOADING SYSTEM...",
             "warning"
         );
 
@@ -1293,61 +1115,9 @@ USAGE:
     }
 
 
-    /* =================================================
-       BANNER
-    ================================================= */
-
-    if (cmd === "banner") {
-
-        print(`
-
-<pre class="accent">
-
-███████╗██████╗
-██╔════╝██╔══██╗
-███████╗██████╔╝
-╚════██║██╔══██╗
-███████║██║  ██║
-╚══════╝╚═╝  ╚═╝
-
-      CYBER CONSOLE87
-
-</pre>
-
-`);
-
-        return;
-    }
-
-
-    /* =================================================
-       NEOFETCH
-    ================================================= */
-
-    if (cmd === "neofetch") {
-
-        typeResponse(`
-
-CYBER CONSOLE87
-
-OS ........ CYBER OS
-VERSION ... 3.0.0
-ENGINE .... JavaScript
-GPU ....... Canvas
-STARS ...... ${stars.length}
-SNOW ....... ${snowflakes.length}
-LANGUAGE ... ${language.toUpperCase()}
-STATUS ..... ONLINE
-
-`);
-
-        return;
-    }
-
-
-    /* =================================================
+    /* =========================
        MATRIX
-    ================================================= */
+    ========================= */
 
     if (cmd === "matrix") {
 
@@ -1357,84 +1127,26 @@ STATUS ..... ONLINE
     }
 
 
-    /* =================================================
-       PLAY
-    ================================================= */
-
-    if (cmd === "play") {
-
-        const gameArgs =
-            args
-                .toLowerCase()
-                .split(/\s+/);
-
-
-        if (
-            gameArgs[0] === "g" &&
-            gameArgs[1] === "sector87"
-        ) {
-
-            typeResponse(`
-
-╔════════════════════════════════════╗
-║        SECTOR 87 LAUNCHER          ║
-╚════════════════════════════════════╝
-
-GAME ........ SECTOR 87
-MODE ........ WEB
-STATUS ...... LAUNCHING...
-
-`);
-
-            setTimeout(() => {
-
-                window.location.href =
-                    "https://sector87.vercel.app/";
-
-            }, 700);
-
-            return;
-        }
-
-
-        typeResponse(`
-
-PLAY COMMANDS
-
-!play g sector87
-
-Launches SECTOR 87.
-
-`, "warning");
-
-        return;
-    }
-
-
-    /* =================================================
+    /* =========================
        UNKNOWN
-    ================================================= */
+    ========================= */
 
     typeResponse(
-
-        language === "es"
-
-            ? `Comando no encontrado: ${cmd}`
-
-            : `Command not found: ${cmd}`,
-
+        T("unknown"),
         "error"
-
     );
-
 }
 
 
-/* =====================================================
+/* =========================
    THEME
-===================================================== */
+========================= */
 
 function setTheme(theme) {
+
+    const root =
+        document.documentElement;
+
 
     const themes = {
 
@@ -1452,7 +1164,9 @@ function setTheme(theme) {
     if (!themes[theme]) {
 
         typeResponse(
-            "THEME NOT FOUND",
+            language === "es"
+                ? "TEMA NO ENCONTRADO."
+                : "THEME NOT FOUND.",
             "error"
         );
 
@@ -1460,43 +1174,35 @@ function setTheme(theme) {
     }
 
 
-    document.documentElement
-        .style
-        .setProperty(
-            "--accent",
-            themes[theme]
-        );
+    root.style.setProperty(
+        "--accent",
+        themes[theme]
+    );
 
 
-    currentTheme =
-        theme;
+    currentTheme = theme;
 
 
     typeResponse(
-
-        `THEME CHANGED TO ${theme.toUpperCase()}`,
-
+        language === "es"
+            ? `TEMA CAMBIADO A ${theme.toUpperCase()}`
+            : `THEME CHANGED TO ${theme.toUpperCase()}`,
         "success"
-
     );
 }
 
 
-/* =====================================================
+/* =========================
    ENTER
-===================================================== */
+========================= */
 
 input.addEventListener(
     "keydown",
     event => {
 
-        if (
-            event.key === "Enter"
-        ) {
+        if (event.key === "Enter") {
 
-            execute(
-                input.value
-            );
+            execute(input.value);
 
             input.value = "";
 
@@ -1506,23 +1212,19 @@ input.addEventListener(
 );
 
 
-/* =====================================================
-   HISTORY
-===================================================== */
+/* =========================
+   HISTORY KEYS
+========================= */
 
 input.addEventListener(
     "keydown",
     event => {
 
-        if (
-            event.key === "ArrowUp"
-        ) {
+        if (event.key === "ArrowUp") {
 
             event.preventDefault();
 
-
-            if (!history.length)
-                return;
+            if (!history.length) return;
 
 
             historyIndex =
@@ -1533,16 +1235,12 @@ input.addEventListener(
 
 
             input.value =
-                history[
-                    historyIndex
-                ];
+                history[historyIndex];
 
         }
 
 
-        if (
-            event.key === "ArrowDown"
-        ) {
+        if (event.key === "ArrowDown") {
 
             event.preventDefault();
 
@@ -1555,9 +1253,7 @@ input.addEventListener(
 
 
             input.value =
-                history[
-                    historyIndex
-                ] || "";
+                history[historyIndex] || "";
 
         }
 
@@ -1565,40 +1261,29 @@ input.addEventListener(
 );
 
 
-/* =====================================================
+/* =========================
    TAB AUTOCOMPLETE
-===================================================== */
+========================= */
 
 input.addEventListener(
     "keydown",
     event => {
 
-        if (
-            event.key !== "Tab"
-        )
-            return;
-
+        if (event.key !== "Tab") return;
 
         event.preventDefault();
 
 
         const value =
             input.value
-                .toLowerCase();
-
-
-        const clean =
-            value.startsWith("!")
-                ? value.slice(1)
-                : value;
+                .toLowerCase()
+                .replace(/^!/, "");
 
 
         const match =
             commands.find(
                 command =>
-                    command.startsWith(
-                        clean
-                    )
+                    command.startsWith(value)
             );
 
 
@@ -1613,36 +1298,9 @@ input.addEventListener(
 );
 
 
-/* =====================================================
-   LAUNCH CONSOLE
-===================================================== */
-
-launchConsole.addEventListener(
-    "click",
-    () => {
-
-        home.classList.add(
-            "hidden"
-        );
-
-
-        setTimeout(() => {
-
-            terminalApp.classList.remove(
-                "hidden"
-            );
-
-            input.focus();
-
-        }, 350);
-
-    }
-);
-
-
-/* =====================================================
+/* =========================
    MATRIX
-===================================================== */
+========================= */
 
 function startMatrix() {
 
@@ -1651,23 +1309,17 @@ function startMatrix() {
 
 
     const old =
-        document.getElementById(
-            "matrix"
-        );
+        document.getElementById("matrix");
 
 
-    if (old)
-        old.remove();
+    if (old) old.remove();
 
 
     const canvas =
-        document.createElement(
-            "canvas"
-        );
+        document.createElement("canvas");
 
 
-    canvas.id =
-        "matrix";
+    canvas.id = "matrix";
 
 
     canvas.style.position =
@@ -1677,7 +1329,7 @@ function startMatrix() {
         "0";
 
     canvas.style.zIndex =
-        "200";
+        "50";
 
     canvas.style.background =
         "#000";
@@ -1689,9 +1341,7 @@ function startMatrix() {
 
 
     const ctx =
-        canvas.getContext(
-            "2d"
-        );
+        canvas.getContext("2d");
 
 
     canvas.width =
@@ -1708,8 +1358,7 @@ function startMatrix() {
 
 
     const drops =
-        Array(columns)
-            .fill(1);
+        Array(columns).fill(1);
 
 
     function draw() {
@@ -1774,7 +1423,7 @@ function startMatrix() {
     }
 
 
-    const timer =
+    const matrixTimer =
         setInterval(
             draw,
             50
@@ -1783,7 +1432,9 @@ function startMatrix() {
 
     setTimeout(() => {
 
-        clearInterval(timer);
+        clearInterval(
+            matrixTimer
+        );
 
         canvas.remove();
 
@@ -1792,48 +1443,30 @@ function startMatrix() {
 }
 
 
-/* =====================================================
+/* =========================
    ESCAPE HTML
-===================================================== */
+========================= */
 
 function escapeHTML(text) {
 
     return text
-
-        .replaceAll(
-            "&",
-            "&amp;"
-        )
-
-        .replaceAll(
-            "<",
-            "&lt;"
-        )
-
-        .replaceAll(
-            ">",
-            "&gt;"
-        )
-
-        .replaceAll(
-            '"',
-            "&quot;"
-        )
-
-        .replaceAll(
-            "'",
-            "&#039;"
-        );
-
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
 }
 
 
-/* =====================================================
+/* =========================
    SPACE
-===================================================== */
+========================= */
 
 const spaceCtx =
     space.getContext("2d");
+
+
+let stars = [];
 
 
 function resizeSpace() {
@@ -1843,7 +1476,6 @@ function resizeSpace() {
 
     space.height =
         window.innerHeight;
-
 }
 
 
@@ -1872,8 +1504,7 @@ function createStars() {
                 Math.random() * 2,
 
             speed:
-                Math.random() *
-                .5 + .1,
+                Math.random() * .5 + .1,
 
             opacity:
                 Math.random()
@@ -1895,12 +1526,9 @@ function animateStars() {
     );
 
 
-    for (
-        const star of stars
-    ) {
+    for (const star of stars) {
 
-        star.y +=
-            star.speed;
+        star.y += star.speed;
 
 
         if (
@@ -1922,19 +1550,13 @@ function animateStars() {
 
 
         spaceCtx.fillRect(
-
             star.x,
             star.y,
             star.size,
             star.size
-
         );
 
     }
-
-
-    spaceCtx.globalAlpha =
-        1;
 
 
     requestAnimationFrame(
@@ -1944,12 +1566,20 @@ function animateStars() {
 }
 
 
-/* =====================================================
+resizeSpace();
+createStars();
+animateStars();
+
+
+/* =========================
    SNOW
-===================================================== */
+========================= */
 
 const snowCtx =
     snow.getContext("2d");
+
+
+let snowflakes = [];
 
 
 function createSnow() {
@@ -1974,16 +1604,13 @@ function createSnow() {
                 window.innerHeight,
 
             radius:
-                Math.random() *
-                3 + 1,
+                Math.random() * 3 + 1,
 
             speed:
-                Math.random() *
-                2 + 1,
+                Math.random() * 2 + 1,
 
             wind:
-                Math.random() *
-                .8 - .4
+                Math.random() * .8 - .4
 
         });
 
@@ -2031,13 +1658,11 @@ function animateSnow() {
 
 
         snowCtx.arc(
-
             flake.x,
             flake.y,
             flake.radius,
             0,
             Math.PI * 2
-
         );
 
 
@@ -2057,9 +1682,13 @@ function animateSnow() {
 }
 
 
-/* =====================================================
+createSnow();
+animateSnow();
+
+
+/* =========================
    RESIZE
-===================================================== */
+========================= */
 
 window.addEventListener(
     "resize",
@@ -2069,11 +1698,13 @@ window.addEventListener(
 
         createStars();
 
+
         snow.width =
             window.innerWidth;
 
         snow.height =
             window.innerHeight;
+
 
         createSnow();
 
@@ -2081,34 +1712,11 @@ window.addEventListener(
 );
 
 
-/* =====================================================
+/* =========================
    START
-===================================================== */
-
-resizeSpace();
-
-createStars();
-
-animateStars();
-
-
-snow.width =
-    window.innerWidth;
-
-snow.height =
-    window.innerHeight;
-
-createSnow();
-
-animateSnow();
-
-
-/* =====================================================
-   INITIAL MESSAGE
-===================================================== */
+========================= */
 
 print(`
-
 ╔════════════════════════════════════════════╗
 ║          CYBER CONSOLE87                  ║
 ║                                            ║
@@ -2119,5 +1727,36 @@ print(`
 ║                                            ║
 ║          Type "!help" to begin.           ║
 ╚════════════════════════════════════════════╝
-
 `, "success");
+
+
+input.focus();
+/* =========================
+   LAUNCH CONSOLE
+========================= */
+
+const launchConsole =
+    document.getElementById("launchConsole");
+
+const home =
+    document.getElementById("home");
+
+const terminalApp =
+    document.getElementById("terminalApp");
+
+
+if (launchConsole) {
+
+    launchConsole.addEventListener("click", () => {
+
+        home.classList.add("hidden");
+
+        terminalApp.classList.remove("hidden");
+
+        setTimeout(() => {
+            input.focus();
+        }, 100);
+
+    });
+
+}
