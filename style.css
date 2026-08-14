@@ -2,20 +2,14 @@
     box-sizing: border-box;
 }
 
-
 html,
 body {
-
     width: 100%;
     height: 100%;
-
     margin: 0;
-
 }
 
-
 body {
-
     overflow: hidden;
 
     background:
@@ -32,23 +26,11 @@ body {
         Consolas,
         "Courier New",
         monospace;
-
 }
 
 
 /* =========================
-   HIDDEN
-========================= */
-
-.hidden {
-
-    display: none !important;
-
-}
-
-
-/* =========================
-   CANVAS
+   BACKGROUND
 ========================= */
 
 #space,
@@ -62,21 +44,14 @@ body {
     height: 100%;
 
     pointer-events: none;
-
 }
-
 
 #space {
-
     z-index: -3;
-
 }
 
-
 #snow {
-
     z-index: 5;
-
 }
 
 
@@ -94,7 +69,7 @@ body {
 
     z-index: 100;
 
-    opacity: .08;
+    opacity: .07;
 
     background:
         repeating-linear-gradient(
@@ -103,7 +78,6 @@ body {
             transparent 3px,
             #ffffff 4px
         );
-
 }
 
 
@@ -117,34 +91,39 @@ body {
 
     inset: 0;
 
-    z-index: 30;
-
     display: flex;
 
     flex-direction: column;
 
+    z-index: 10;
+
     background:
         radial-gradient(
             circle at center,
-            rgba(23,36,60,.25),
-            rgba(0,0,0,.35)
+            rgba(16, 32, 58, .28),
+            rgba(0, 0, 0, .3)
         );
 
-    animation:
-        homeStart .7s ease;
-
+    transition:
+        opacity .5s ease,
+        transform .5s ease;
 }
 
 
-/* =========================
-   HOME HEADER
-========================= */
+.home.hidden {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform:
+        scale(1.04);
+}
+
 
 .home-header {
 
-    height: 48px;
-
-    min-height: 48px;
+    height: 58px;
 
     display: flex;
 
@@ -152,14 +131,17 @@ body {
 
     justify-content: space-between;
 
-    padding: 0 18px;
-
-    background:
-        rgba(9,19,38,.88);
+    padding:
+        0 28px;
 
     border-bottom:
         1px solid #71b8ff33;
 
+    background:
+        rgba(3, 9, 18, .72);
+
+    backdrop-filter:
+        blur(10px);
 }
 
 
@@ -167,17 +149,10 @@ body {
 
     color: #a8d6ff;
 
-    font-size: 12px;
-
-    font-weight: bold;
+    font-size: 13px;
 
     letter-spacing: 3px;
-
-    text-shadow:
-        0 0 10px #71b8ff55;
-
 }
-
 
 .home-brand span {
 
@@ -185,6 +160,8 @@ body {
 
     margin-right: 8px;
 
+    animation:
+        onlinePulse 2s infinite;
 }
 
 
@@ -198,36 +175,26 @@ body {
 
     animation:
         onlinePulse 2s infinite;
-
 }
 
-
-/* =========================
-   HOME CONTENT
-========================= */
 
 .home-content {
 
     flex: 1;
 
-    min-height: 0;
-
     display: flex;
 
     flex-direction: column;
 
-    align-items: center;
-
     justify-content: center;
+
+    align-items: center;
 
     text-align: center;
 
+    gap: 20px;
 }
 
-
-/* =========================
-   ASCII LOGO
-========================= */
 
 .ascii-logo {
 
@@ -235,95 +202,59 @@ body {
 
     color: #72baff;
 
-    font-family:
-        Consolas,
-        "Courier New",
-        monospace;
-
     font-size:
-        clamp(
-            7px,
-            1.15vw,
-            14px
-        );
+        clamp(7px, 1.15vw, 15px);
 
-    font-weight: bold;
-
-    line-height: 1.15;
-
-    text-align: left;
+    line-height: 1.25;
 
     text-shadow:
-        0 0 8px #72baff,
-        0 0 25px #438cff44;
+        0 0 12px #72baff55;
 
     animation:
-        logoFloat 4s ease-in-out infinite;
-
+        logoPulse 4s infinite;
 }
 
 
-/* =========================
-   NAME
-========================= */
-
 .console-name {
 
-    margin-top: 24px;
-
-    color: #ffffff;
+    color: #dcecff;
 
     font-size:
-        clamp(
-            17px,
-            2.8vw,
-            30px
-        );
+        clamp(16px, 2vw, 26px);
 
-    letter-spacing: 7px;
+    letter-spacing: 5px;
 
     text-shadow:
-        0 0 10px #71b8ff,
-        0 0 30px #438cff55;
-
+        0 0 20px #72baff44;
 }
 
 
 .console-subtitle {
 
-    margin-top: 13px;
+    color: #6e87a3;
 
-    color: #7189a5;
-
-    font-size: 10px;
+    font-size: 11px;
 
     letter-spacing: 4px;
-
 }
 
 
-/* =========================
-   LAUNCH BUTTON
-========================= */
-
 .launch-console {
 
-    margin-top: 42px;
+    margin-top: 15px;
 
-    padding: 15px 34px;
+    padding:
+        13px 30px;
 
     border:
-        1px solid #72baff;
+        1px solid #72baff88;
 
     background:
-        rgba(20,130,255,.04);
+        rgba(8, 20, 38, .8);
 
     color: #72baff;
 
-    font-family:
-        Consolas,
-        "Courier New",
-        monospace;
+    font-family: inherit;
 
     font-size: 12px;
 
@@ -331,69 +262,51 @@ body {
 
     cursor: pointer;
 
-    transition: .25s ease;
+    transition:
+        .2s ease;
 
     box-shadow:
-        0 0 15px #438cff22;
-
+        0 0 20px #72baff15;
 }
 
 
 .launch-console:hover {
 
-    background: #72baff;
+    background:
+        rgba(114, 186, 255, .12);
 
-    color: #02060d;
+    border-color:
+        #72baff;
 
     box-shadow:
-        0 0 25px #72baff,
-        0 0 70px #438cff55;
+        0 0 30px #72baff33;
 
     transform:
-        translateY(-3px);
-
+        translateY(-2px);
 }
 
-
-.launch-console:active {
-
-    transform:
-        translateY(0)
-        scale(.97);
-
-}
-
-
-/* =========================
-   HOME NAV
-========================= */
 
 .home-nav {
 
-    height: 48px;
-
-    min-height: 48px;
+    height: 42px;
 
     display: flex;
 
-    align-items: center;
-
     justify-content: center;
 
-    gap: 5px;
+    align-items: center;
 
-    background:
-        rgba(3,10,20,.92);
+    gap: 30px;
 
     border-top:
         1px solid #71b8ff22;
 
+    background:
+        rgba(2, 6, 13, .8);
 }
 
 
 .home-nav button {
-
-    padding: 8px 20px;
 
     border: none;
 
@@ -401,29 +314,18 @@ body {
 
     color: #66809d;
 
-    font-family:
-        Consolas,
-        "Courier New",
-        monospace;
+    font-family: inherit;
 
     font-size: 9px;
 
     letter-spacing: 2px;
 
     cursor: pointer;
-
-    transition: .2s ease;
-
 }
-
 
 .home-nav button:hover {
 
     color: #72baff;
-
-    text-shadow:
-        0 0 10px #72baff;
-
 }
 
 
@@ -433,7 +335,7 @@ body {
 
 .terminal {
 
-    position: fixed;
+    position: absolute;
 
     top: 50%;
     left: 50%;
@@ -454,7 +356,7 @@ body {
     flex-direction: column;
 
     background:
-        rgba(3,9,18,.92);
+        rgba(3, 9, 18, .9);
 
     backdrop-filter:
         blur(12px);
@@ -474,13 +376,18 @@ body {
     z-index: 10;
 
     animation:
-        terminalStart .7s ease;
+        terminalStart .6s ease;
+}
 
+
+.terminal.hidden {
+
+    display: none;
 }
 
 
 /* =========================
-   TERMINAL HEADER
+   HEADER
 ========================= */
 
 .header {
@@ -496,11 +403,10 @@ body {
     position: relative;
 
     background:
-        rgba(9,19,38,.95);
+        rgba(9, 19, 38, .95);
 
     border-bottom:
         1px solid #71b8ff33;
-
 }
 
 
@@ -511,7 +417,6 @@ body {
     gap: 7px;
 
     margin-left: 16px;
-
 }
 
 
@@ -526,7 +431,6 @@ body {
     background: #dcecff;
 
     opacity: .5;
-
 }
 
 
@@ -544,7 +448,6 @@ body {
     font-size: 12px;
 
     letter-spacing: 4px;
-
 }
 
 
@@ -562,12 +465,11 @@ body {
 
     animation:
         onlinePulse 2s infinite;
-
 }
 
 
 /* =========================
-   TERMINAL BODY
+   BODY
 ========================= */
 
 .terminal-body {
@@ -577,7 +479,6 @@ body {
     min-height: 0;
 
     overflow: hidden;
-
 }
 
 
@@ -598,7 +499,6 @@ body {
     scrollbar-color:
         #71b8ff55
         transparent;
-
 }
 
 
@@ -619,11 +519,10 @@ body {
     padding: 0 20px;
 
     background:
-        rgba(3,10,20,.95);
+        rgba(3, 10, 20, .95);
 
     border-top:
         1px solid #71b8ff22;
-
 }
 
 
@@ -634,14 +533,12 @@ body {
     margin-right: 9px;
 
     color: #72baff;
-
 }
 
 
 .prompt span {
 
     color: #a7d7ff;
-
 }
 
 
@@ -662,12 +559,11 @@ body {
     font-size: 14px;
 
     caret-color: #72baff;
-
 }
 
 
 /* =========================
-   STATUS BAR
+   STATUS
 ========================= */
 
 .status-bar {
@@ -693,7 +589,6 @@ body {
 
     border-top:
         1px solid #71b8ff16;
-
 }
 
 
@@ -702,51 +597,31 @@ body {
 ========================= */
 
 .command {
-
     color: #ffffff;
-
 }
-
 
 .response {
-
     color: #a9d7ff;
-
 }
-
 
 .success {
-
     color: #6dffb0;
-
 }
-
 
 .warning {
-
     color: #ffd36d;
-
 }
-
 
 .error {
-
     color: #ff7070;
-
 }
-
 
 .system {
-
     color: #7189a5;
-
 }
 
-
 .accent {
-
     color: #72baff;
-
 }
 
 
@@ -763,7 +638,6 @@ body {
         transform:
             translate(-50%, -47%)
             scale(.96);
-
     }
 
     to {
@@ -773,46 +647,7 @@ body {
         transform:
             translate(-50%, -50%)
             scale(1);
-
     }
-
-}
-
-
-@keyframes homeStart {
-
-    from {
-
-        opacity: 0;
-
-    }
-
-    to {
-
-        opacity: 1;
-
-    }
-
-}
-
-
-@keyframes logoFloat {
-
-    0%,
-    100% {
-
-        transform:
-            translateY(0);
-
-    }
-
-    50% {
-
-        transform:
-            translateY(-6px);
-
-    }
-
 }
 
 
@@ -820,17 +655,25 @@ body {
 
     0%,
     100% {
-
         opacity: 1;
-
     }
 
     50% {
-
         opacity: .35;
+    }
+}
 
+
+@keyframes logoPulse {
+
+    0%,
+    100% {
+        opacity: .9;
     }
 
+    50% {
+        opacity: 1;
+    }
 }
 
 
@@ -838,78 +681,39 @@ body {
    MOBILE
 ========================= */
 
-@media(max-width:600px) {
+@media(max-width: 600px) {
 
     .terminal-title {
-
         display: none;
-
     }
-
 
     .online {
-
         right: 12px;
-
     }
-
 
     #output {
-
         font-size: 12px;
-
     }
-
 
     .status-bar {
-
         font-size: 7px;
-
     }
 
+    .home-nav {
+        gap: 12px;
+    }
 
     .ascii-logo {
-
         font-size: 5px;
-
     }
-
 
     .console-name {
-
-        font-size: 16px;
-
+        font-size: 13px;
         letter-spacing: 3px;
-
     }
-
 
     .console-subtitle {
-
-        font-size: 7px;
-
+        font-size: 8px;
         letter-spacing: 2px;
-
     }
-
-
-    .launch-console {
-
-        padding:
-            13px 22px;
-
-        font-size: 10px;
-
-    }
-
-
-    .home-nav button {
-
-        padding:
-            8px 7px;
-
-        font-size: 7px;
-
-    }
-
 }
