@@ -15,7 +15,7 @@ let history = [];
 let historyIndex = -1;
 let currentTheme = "blue";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://cyber87-api.vercel.app";
 
 let username = localStorage.getItem("cyber87_username");
 
