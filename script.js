@@ -743,7 +743,7 @@ USAGE:
         typeResponse(`
 CYBER CONSOLE87
 
-VERSION: 3.0.0
+VERSION: 3.1.0
 BUILD: 2026
 ENGINE: JavaScript
 GRAPHICS: Canvas
