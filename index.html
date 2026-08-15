@@ -25,10 +25,104 @@
 
 
     <!-- =========================
+         LOGIN
+    ========================= -->
+
+    <section id="authScreen" class="home hidden">
+
+        <header class="home-header">
+
+            <div class="home-brand">
+                <span>◉</span>
+                CYBER CONSOLE87
+            </div>
+
+            <div class="home-online">
+                ● AUTH SYSTEM
+            </div>
+
+        </header>
+
+
+        <main class="home-content">
+
+            <pre class="ascii-logo">
+██████╗██╗   ██╗██████╗ ███████╗██████╗
+██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗
+██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝
+██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗
+╚██████╗   ██║   ██████╔╝███████╗██║  ██║
+            </pre>
+
+
+            <div class="console-name">
+                C Y B E R&nbsp;&nbsp;
+                C O N S O L E 87
+            </div>
+
+
+            <div class="console-subtitle">
+                AUTHENTICATION REQUIRED
+            </div>
+
+
+            <div class="auth-box">
+
+                <input
+                    id="authEmail"
+                    type="email"
+                    placeholder="EMAIL"
+                    autocomplete="email"
+                >
+
+                <input
+                    id="authPassword"
+                    type="password"
+                    placeholder="PASSWORD"
+                    autocomplete="current-password"
+                >
+
+                <input
+                    id="authUsername"
+                    type="text"
+                    placeholder="USERNAME — REGISTER ONLY"
+                    autocomplete="username"
+                >
+
+
+                <button
+                    id="loginButton"
+                    class="launch-console"
+                >
+                    [ LOGIN ]
+                </button>
+
+
+                <button
+                    id="registerButton"
+                    class="launch-console"
+                >
+                    [ CREATE ACCOUNT ]
+                </button>
+
+
+                <div
+                    id="authMessage"
+                    class="auth-message"
+                ></div>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <!-- =========================
          HOME
     ========================= -->
 
-    <section id="home" class="home">
+    <section id="home" class="home hidden">
 
         <header class="home-header">
 
@@ -89,7 +183,6 @@
     </section>
 
 
-
     <!-- =========================
          TERMINAL
     ========================= -->
@@ -130,7 +223,7 @@
         <footer class="terminal-footer">
 
             <div class="prompt">
-                <span>user</span>@<span>cyber87</span>:~$
+                <span id="terminalUsername">user</span>@<span>cyber87</span>:~$
             </div>
 
             <input
@@ -158,7 +251,11 @@
     </main>
 
 
-    <script src="script.js"></script>
+    <!-- =========================
+         SCRIPTS
+    ========================= -->
+
+    <script type="module" src="script.js"></script>
 
 </body>
 

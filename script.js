@@ -1,3 +1,4 @@
+import { supabase } from "./supabase.js";
 const input = document.getElementById("command");
 const output = document.getElementById("output");
 const languageStatus = document.getElementById("languageStatus");
@@ -1760,3 +1761,469 @@ if (launchConsole) {
     });
 
 }
+
+/* =========================
+   CYBER87 AUTH SYSTEM
+========================= */
+
+const authScreen =
+    document.getElementById("authScreen");
+
+const home =
+    document.getElementById("home");
+
+const terminalApp =
+    document.getElementById("terminalApp");
+
+const authEmail =
+    document.getElementById("authEmail");
+
+const authPassword =
+    document.getElementById("authPassword");
+
+const authUsername =
+    document.getElementById("authUsername");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const registerButton =
+    document.getElementById("registerButton");
+
+const authMessage =
+    document.getElementById("authMessage");
+
+const terminalUsername =
+    document.getElementById("terminalUsername");
+
+
+/* =========================
+   AUTH MESSAGE
+========================= */
+
+function authPrint(message, type = "response") {
+
+    if (!authMessage) return;
+
+    authMessage.textContent = message;
+
+    authMessage.className =
+        `auth-message ${type}`;
+
+}
+
+
+/* =========================
+   REGISTER
+========================= */
+
+async function registerUser() {
+
+    const email =
+        authEmail.value.trim();
+
+    const password =
+        authPassword.value;
+
+    const username =
+        authUsername.value.trim();
+
+
+    if (!email || !password || !username) {
+
+        authPrint(
+            "ERROR: COMPLETA EMAIL, PASSWORD Y USERNAME.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (username.length < 3) {
+
+        authPrint(
+            "ERROR: EL USERNAME DEBE TENER AL MENOS 3 CARACTERES.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    authPrint(
+        "CREANDO CUENTA...",
+        "system"
+    );
+
+
+    try {
+
+        const {
+            data,
+            error
+        } = await supabase.auth.signUp({
+
+            email,
+            password,
+
+            options: {
+
+                data: {
+
+                    username
+
+                }
+
+            }
+
+        });
+
+
+        if (error) {
+            throw error;
+        }
+
+
+        if (!data.user) {
+
+            throw new Error(
+                "NO SE PUDO CREAR EL USUARIO."
+            );
+
+        }
+
+
+        /* =========================
+           CREATE PROFILE
+        ========================= */
+
+        const {
+            error: profileError
+        } = await supabase
+            .from("profiles")
+            .insert({
+
+                id: data.user.id,
+
+                username,
+
+                display_name: username
+
+            });
+
+
+        if (profileError) {
+
+            console.error(
+                "PROFILE ERROR:",
+                profileError
+            );
+
+        }
+
+
+        authPrint(
+            "CUENTA CREADA CORRECTAMENTE. REVISA TU EMAIL SI SE REQUIERE CONFIRMACIÓN.",
+            "success"
+        );
+
+
+        authPassword.value = "";
+
+
+    } catch (error) {
+
+        console.error(
+            "REGISTER ERROR:",
+            error
+        );
+
+
+        authPrint(
+            `ERROR: ${error.message}`,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+async function loginUser() {
+
+    const email =
+        authEmail.value.trim();
+
+    const password =
+        authPassword.value;
+
+
+    if (!email || !password) {
+
+        authPrint(
+            "ERROR: INTRODUCE EMAIL Y PASSWORD.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    authPrint(
+        "AUTENTICANDO...",
+        "system"
+    );
+
+
+    try {
+
+        const {
+            data,
+            error
+        } = await supabase.auth.signInWithPassword({
+
+            email,
+
+            password
+
+        });
+
+
+        if (error) {
+            throw error;
+        }
+
+
+        await loadUserProfile(
+            data.user
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "LOGIN ERROR:",
+            error
+        );
+
+
+        authPrint(
+            `LOGIN ERROR: ${error.message}`,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================
+   LOAD PROFILE
+========================= */
+
+async function loadUserProfile(user) {
+
+    try {
+
+        const {
+            data: profile,
+            error
+        } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", user.id)
+            .maybeSingle();
+
+
+        if (error) {
+            throw error;
+        }
+
+
+        const username =
+            profile?.username ||
+            user.user_metadata?.username ||
+            "Guest";
+
+
+        localStorage.setItem(
+            "cyber87_username",
+            username
+        );
+
+
+        if (terminalUsername) {
+
+            terminalUsername.textContent =
+                username;
+
+        }
+
+
+        authScreen.classList.add(
+            "hidden"
+        );
+
+        home.classList.remove(
+            "hidden"
+        );
+
+
+        authPrint("");
+
+
+        console.log(
+            `CYBER87 USER ONLINE: ${username}`
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "PROFILE LOAD ERROR:",
+            error
+        );
+
+
+        authPrint(
+            "LOGIN CORRECTO, PERO NO SE PUDO CARGAR EL PERFIL.",
+            "warning"
+        );
+
+    }
+
+}
+
+
+/* =========================
+   CHECK SESSION
+========================= */
+
+async function checkAuth() {
+
+    try {
+
+        const {
+            data
+        } = await supabase.auth.getSession();
+
+
+        if (data.session?.user) {
+
+            await loadUserProfile(
+                data.session.user
+            );
+
+        } else {
+
+            authScreen.classList.remove(
+                "hidden"
+            );
+
+            home.classList.add(
+                "hidden"
+            );
+
+            terminalApp.classList.add(
+                "hidden"
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "AUTH SESSION ERROR:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================
+   AUTH EVENTS
+========================= */
+
+if (loginButton) {
+
+    loginButton.addEventListener(
+        "click",
+        loginUser
+    );
+
+}
+
+
+if (registerButton) {
+
+    registerButton.addEventListener(
+        "click",
+        registerUser
+    );
+
+}
+
+
+/* =========================
+   PASSWORD ENTER
+========================= */
+
+if (authPassword) {
+
+    authPassword.addEventListener(
+        "keydown",
+        event => {
+
+            if (event.key === "Enter") {
+
+                loginUser();
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================
+   AUTH STATE
+========================= */
+
+supabase.auth.onAuthStateChange(
+    async (event, session) => {
+
+        console.log(
+            "AUTH EVENT:",
+            event
+        );
+
+
+        if (
+            session?.user &&
+            event === "SIGNED_IN"
+        ) {
+
+            await loadUserProfile(
+                session.user
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================
+   START AUTH
+========================= */
+
+checkAuth();
+
